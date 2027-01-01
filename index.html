@@ -562,18 +562,18 @@
       if (formError) { formError.classList.remove('show'); }
       var name = fieldValue('cf-name');
       var payload = {
+        access_key: '2134d17e-236f-4d8c-9092-3974aeb1bc79',
         name: name,
         phone: fieldValue('cf-phone'),
         email: fieldValue('cf-email'),
         type: fieldValue('cf-type'),
         address: fieldValue('cf-address'),
         message: fieldValue('cf-message'),
-        _subject: name ? 'Consultation request — ' + name : 'Consultation request',
-        _template: 'table',
-        _honey: fieldValue('cf-honey')
+        subject: name ? 'Consultation request — ' + name : 'Consultation request',
+        botcheck: fieldValue('cf-honey') ? true : false
       };
       if (submitBtn) { submitBtn.disabled = true; }
-      fetch('https://formsubmit.co/ajax/info@emeraldcoastsmarthome.com', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
